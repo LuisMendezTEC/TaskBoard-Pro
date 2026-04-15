@@ -1,16 +1,24 @@
+import { TASK_UI_TEXT } from "./constants/task-ui.constans"
+import { HTML_TAGS } from "../../../shared/constants/html-tags.constants"
+
+const SectionTag = HTML_TAGS.SECTION
+const TitleTag = HTML_TAGS.H3
+const InputTag = HTML_TAGS.INPUT
+const ButtonTag = HTML_TAGS.BUTTON
+
 export function TaskForm({ taskText, onTaskTextChange, onAddTask }) {
   return (
-    <section>
-      <h3>Agregar tarea</h3>
+    <SectionTag>
+      <TitleTag>{TASK_UI_TEXT.FORM_TITLE}</TitleTag>
 
-      <input
+      <InputTag
         type="text"
         value={taskText}
         onChange={onTaskTextChange}
-        placeholder="Escriba una tarea"
+        placeholder={TASK_UI_TEXT.INPUT_PLACEHOLDER}
       />
 
-      <button onClick={onAddTask}>Agregar</button>
-    </section>
+      <ButtonTag onClick={onAddTask}>{TASK_UI_TEXT.ADD_BUTTON}</ButtonTag>
+    </SectionTag>
   )
 }
