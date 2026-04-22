@@ -11,4 +11,5 @@ export const HTML_TAGS = {
     LABEL: "label",
     INPUT: "input",
     BUTTON: "button",
+    SPAN: "span",
 }

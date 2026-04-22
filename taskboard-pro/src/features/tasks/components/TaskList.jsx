@@ -1,5 +1,6 @@
-import { TASK_UI_TEXT } from "./constants/task-ui.constans"
+import { TASK_UI_TEXT } from "../constants/TaskUi.constans"
 import { HTML_TAGS } from "../../../shared/constants/html-tags.constants"
+import { TaskItem } from "./TaskItem"
 
 const SectionTag = HTML_TAGS.SECTION
 const TitleTag = HTML_TAGS.H3
@@ -9,7 +10,7 @@ const LiTag = HTML_TAGS.LI
 
 
 
-export function TaskList({ tasks }) {
+export function TaskList({ tasks, onToggleTask, onDeleteTask }) {
   return (
     <SectionTag>
       <TitleTag>{TASK_UI_TEXT.LIST_TITLE}</TitleTag>
@@ -19,7 +20,14 @@ export function TaskList({ tasks }) {
       ) : (
         <UlTag>
           {tasks.map((task) => (
-            <LiTag key={task.id}>{task.title}</LiTag>
+            <LiTag key={task.id}>
+              <TaskItem
+                task={task}
+                onToggleTask={onToggleTask}
+                onDeleteTask={onDeleteTask}
+              
+              />
+              </LiTag>
           ))}
         </UlTag>
       )}
